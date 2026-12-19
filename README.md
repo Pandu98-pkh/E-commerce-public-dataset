@@ -5,7 +5,7 @@ Proyek analisis data akhir untuk menganalisis performa penjualan, dampak keterla
 ## Struktur Direktori
 
 ```text
-submission/
+E-Commerce Public Dataset/
 ├── dashboard/
 │   ├── dashboard.py
 │   ├── geo_revenue_map.html # otomatis dibuat oleh notebook.ipynb
