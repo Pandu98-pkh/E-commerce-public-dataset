@@ -1,1 +1,1 @@
-https://your-app-name.streamlit.app/
+https://e-commerce-analytics-pandukh.streamlit.app/
