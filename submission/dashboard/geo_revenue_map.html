@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d18c1097baa64fdda2d137eec060cf20 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_d18c1097baa64fdda2d137eec060cf20" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d18c1097baa64fdda2d137eec060cf20 = L.map(
+                "map_d18c1097baa64fdda2d137eec060cf20",
+                {
+                    center: [-14.235, -51.925],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_29ba56fadf2768ecbcb70b151c1640dc = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_29ba56fadf2768ecbcb70b151c1640dc.addTo(map_d18c1097baa64fdda2d137eec060cf20);
+        
+    
+            var marker_cluster_8a05d652325455673c2958b15c8d929f = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_3fdb68571665ada3e841270141351b57 = L.circleMarker(
+                [-23.513991137413967, -46.69375919947782],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.01925936, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_3a74a60abd635430550137a31da8c6ea = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e368a204f86fc1173bc0c657d3183ff8 = $(`<div id="html_e368a204f86fc1173bc0c657d3183ff8" style="width: 100.0%; height: 100.0%;"><b>SP</b><br>Revenue: R$ 5,754,814.84<br>Pelanggan Unik: 39,058<br>Late Rate: 4.50%<br>Avg Review: 4.25</div>`)[0];
+                popup_3a74a60abd635430550137a31da8c6ea.setContent(html_e368a204f86fc1173bc0c657d3183ff8);
+            
+        
+
+        circle_marker_3fdb68571665ada3e841270141351b57.bindPopup(popup_3a74a60abd635430550137a31da8c6ea)
+        ;
+
+        
+    
+    
+            var circle_marker_3c2095cfc428ba3b45340e7eb54431b1 = L.circleMarker(
+                [-22.888540135235672, -43.24566416341099],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.18543056, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_0189311c6944278e0d62e91584a72bcd = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_ce9611814dafeaa035e93d5c7a084d42 = $(`<div id="html_ce9611814dafeaa035e93d5c7a084d42" style="width: 100.0%; height: 100.0%;"><b>RJ</b><br>Revenue: R$ 2,046,357.64<br>Pelanggan Unik: 11,879<br>Late Rate: 12.14%<br>Avg Review: 3.97</div>`)[0];
+                popup_0189311c6944278e0d62e91584a72bcd.setContent(html_ce9611814dafeaa035e93d5c7a084d42);
+            
+        
+
+        circle_marker_3c2095cfc428ba3b45340e7eb54431b1.bindPopup(popup_0189311c6944278e0d62e91584a72bcd)
+        ;
+
+        
+    
+    
+            var circle_marker_95f25335f7804ddc9b14111aab8575b5 = L.circleMarker(
+                [-19.92589739085824, -43.9770917514571],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.25581708, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_0decb8e7944fd4bff917d77b2ad04129 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_ba77e5233c0141f0819bdddd6ba1efe0 = $(`<div id="html_ba77e5233c0141f0819bdddd6ba1efe0" style="width: 100.0%; height: 100.0%;"><b>MG</b><br>Revenue: R$ 1,813,954.27<br>Pelanggan Unik: 10,969<br>Late Rate: 4.59%<br>Avg Review: 4.19</div>`)[0];
+                popup_0decb8e7944fd4bff917d77b2ad04129.setContent(html_ba77e5233c0141f0819bdddd6ba1efe0);
+            
+        
+
+        circle_marker_95f25335f7804ddc9b14111aab8575b5.bindPopup(popup_0decb8e7944fd4bff917d77b2ad04129)
+        ;
+
+        
+    
+    
+            var circle_marker_2fde08e7afc5d814fd91ac8b2297422c = L.circleMarker(
+                [-29.886199513994036, -51.22670673237063],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_df4469c3b7cc05dbfacd2447e8d26389 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_06488e04bef2fe806553874d14b17056 = $(`<div id="html_06488e04bef2fe806553874d14b17056" style="width: 100.0%; height: 100.0%;"><b>RS</b><br>Revenue: R$ 858,380.68<br>Pelanggan Unik: 5,150<br>Late Rate: 6.10%<br>Avg Review: 4.19</div>`)[0];
+                popup_df4469c3b7cc05dbfacd2447e8d26389.setContent(html_06488e04bef2fe806553874d14b17056);
+            
+        
+
+        circle_marker_2fde08e7afc5d814fd91ac8b2297422c.bindPopup(popup_df4469c3b7cc05dbfacd2447e8d26389)
+        ;
+
+        
+    
+    
+            var circle_marker_39d6bc19f29d64f20068d052688001e2 = L.circleMarker(
+                [-25.392330638141324, -50.229125245024335],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_2f7f0c13072f32a680bf775aad149a70 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_8c1df3dde8794472a6ebd9a1b4dfe48a = $(`<div id="html_8c1df3dde8794472a6ebd9a1b4dfe48a" style="width: 100.0%; height: 100.0%;"><b>PR</b><br>Revenue: R$ 779,214.08<br>Pelanggan Unik: 4,750<br>Late Rate: 4.06%<br>Avg Review: 4.24</div>`)[0];
+                popup_2f7f0c13072f32a680bf775aad149a70.setContent(html_8c1df3dde8794472a6ebd9a1b4dfe48a);
+            
+        
+
+        circle_marker_39d6bc19f29d64f20068d052688001e2.bindPopup(popup_2f7f0c13072f32a680bf775aad149a70)
+        ;
+
+        
+    
+    
+            var circle_marker_2878aa2bc470faf1af8623be0f4ea5e0 = L.circleMarker(
+                [-27.15207761346121, -49.00580655761185],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_0f8d6e67729fecc81b16ffbd3d69236b = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e2a8e3476000fa54563dab8df49a02e7 = $(`<div id="html_e2a8e3476000fa54563dab8df49a02e7" style="width: 100.0%; height: 100.0%;"><b>SC</b><br>Revenue: R$ 592,627.06<br>Pelanggan Unik: 3,441<br>Late Rate: 8.23%<br>Avg Review: 4.13</div>`)[0];
+                popup_0f8d6e67729fecc81b16ffbd3d69236b.setContent(html_e2a8e3476000fa54563dab8df49a02e7);
+            
+        
+
+        circle_marker_2878aa2bc470faf1af8623be0f4ea5e0.bindPopup(popup_0f8d6e67729fecc81b16ffbd3d69236b)
+        ;
+
+        
+    
+    
+            var circle_marker_818d2addf6e01f71089148779cf63dce = L.circleMarker(
+                [-12.949608777186148, -38.757356248461086],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_a9600ea394badaecb43eceefb85eb7cd = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_9b792584617b5224507d81af8b39aae0 = $(`<div id="html_9b792584617b5224507d81af8b39aae0" style="width: 100.0%; height: 100.0%;"><b>BA</b><br>Revenue: R$ 590,816.80<br>Pelanggan Unik: 3,155<br>Late Rate: 12.17%<br>Avg Review: 3.93</div>`)[0];
+                popup_a9600ea394badaecb43eceefb85eb7cd.setContent(html_9b792584617b5224507d81af8b39aae0);
+            
+        
+
+        circle_marker_818d2addf6e01f71089148779cf63dce.bindPopup(popup_a9600ea394badaecb43eceefb85eb7cd)
+        ;
+
+        
+    
+    
+            var circle_marker_66eaf6b7ffbaf2c1d3ef067d0ec2c28d = L.circleMarker(
+                [-15.817366616077903, -47.9513632486553],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_efd8692caef4ca82ed5b5eca4bcce401 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_8ed72be244ce2c59a872e41abecc437e = $(`<div id="html_8ed72be244ce2c59a872e41abecc437e" style="width: 100.0%; height: 100.0%;"><b>DF</b><br>Revenue: R$ 344,923.24<br>Pelanggan Unik: 2,013<br>Late Rate: 5.69%<br>Avg Review: 4.13</div>`)[0];
+                popup_efd8692caef4ca82ed5b5eca4bcce401.setContent(html_8ed72be244ce2c59a872e41abecc437e);
+            
+        
+
+        circle_marker_66eaf6b7ffbaf2c1d3ef067d0ec2c28d.bindPopup(popup_efd8692caef4ca82ed5b5eca4bcce401)
+        ;
+
+        
+    
+    
+            var circle_marker_787cf17e1e4247541bc03b510129b748 = L.circleMarker(
+                [-16.69187444218529, -49.259498048294304],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_0a987696394fb4545f3dd06eb9da98f8 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_33bed7086ef9511ae7521c765a1a5b59 = $(`<div id="html_33bed7086ef9511ae7521c765a1a5b59" style="width: 100.0%; height: 100.0%;"><b>GO</b><br>Revenue: R$ 333,156.23<br>Pelanggan Unik: 1,889<br>Late Rate: 6.56%<br>Avg Review: 4.10</div>`)[0];
+                popup_0a987696394fb4545f3dd06eb9da98f8.setContent(html_33bed7086ef9511ae7521c765a1a5b59);
+            
+        
+
+        circle_marker_787cf17e1e4247541bc03b510129b748.bindPopup(popup_0a987696394fb4545f3dd06eb9da98f8)
+        ;
+
+        
+    
+    
+            var circle_marker_88d81576d489c51f1f4f7c075e8967c9 = L.circleMarker(
+                [-20.29934089312724, -40.31479018442963],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_147edb915509d0f3a3b7cdb202575836 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_f29cb8ac205af751f1190c22da10d0a4 = $(`<div id="html_f29cb8ac205af751f1190c22da10d0a4" style="width: 100.0%; height: 100.0%;"><b>ES</b><br>Revenue: R$ 316,666.12<br>Pelanggan Unik: 1,925<br>Late Rate: 10.74%<br>Avg Review: 4.08</div>`)[0];
+                popup_147edb915509d0f3a3b7cdb202575836.setContent(html_f29cb8ac205af751f1190c22da10d0a4);
+            
+        
+
+        circle_marker_88d81576d489c51f1f4f7c075e8967c9.bindPopup(popup_147edb915509d0f3a3b7cdb202575836)
+        ;
+
+        
+    
+    
+            var circle_marker_408a7f59b4ef55198f10de108462a81a = L.circleMarker(
+                [-8.081513946619825, -34.948589094997914],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_9682b8f71fa8d25d262b99b14d4110fd = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_fde75c2b7ac749689b8b21c913fa8f80 = $(`<div id="html_fde75c2b7ac749689b8b21c913fa8f80" style="width: 100.0%; height: 100.0%;"><b>PE</b><br>Revenue: R$ 307,428.10<br>Pelanggan Unik: 1,545<br>Late Rate: 9.64%<br>Avg Review: 4.08</div>`)[0];
+                popup_9682b8f71fa8d25d262b99b14d4110fd.setContent(html_fde75c2b7ac749689b8b21c913fa8f80);
+            
+        
+
+        circle_marker_408a7f59b4ef55198f10de108462a81a.bindPopup(popup_9682b8f71fa8d25d262b99b14d4110fd)
+        ;
+
+        
+    
+    
+            var circle_marker_59a6eb39e84322f2ca75ec3d19bafba2 = L.circleMarker(
+                [-3.798150066333888, -38.57962929957729],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_d47b0a2434b05ed6b68c3b9245068d46 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2043e1279c3ce02f799182a2123251f8 = $(`<div id="html_2043e1279c3ce02f799182a2123251f8" style="width: 100.0%; height: 100.0%;"><b>CE</b><br>Revenue: R$ 264,551.39<br>Pelanggan Unik: 1,252<br>Late Rate: 13.83%<br>Avg Review: 3.94</div>`)[0];
+                popup_d47b0a2434b05ed6b68c3b9245068d46.setContent(html_2043e1279c3ce02f799182a2123251f8);
+            
+        
+
+        circle_marker_59a6eb39e84322f2ca75ec3d19bafba2.bindPopup(popup_d47b0a2434b05ed6b68c3b9245068d46)
+        ;
+
+        
+    
+    
+            var circle_marker_8d57b81118ba13e055462df0a9a33e10 = L.circleMarker(
+                [-1.4501524088233773, -48.473736441831335],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_735f1a6bd0850c209c0049b8d414c963 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_1bb6a3474d684e544ee37207f4d73c5e = $(`<div id="html_1bb6a3474d684e544ee37207f4d73c5e" style="width: 100.0%; height: 100.0%;"><b>PA</b><br>Revenue: R$ 210,740.48<br>Pelanggan Unik: 918<br>Late Rate: 11.25%<br>Avg Review: 3.91</div>`)[0];
+                popup_735f1a6bd0850c209c0049b8d414c963.setContent(html_1bb6a3474d684e544ee37207f4d73c5e);
+            
+        
+
+        circle_marker_8d57b81118ba13e055462df0a9a33e10.bindPopup(popup_735f1a6bd0850c209c0049b8d414c963)
+        ;
+
+        
+    
+    
+            var circle_marker_857e15b9fa49f4d10df24270788d6aa2 = L.circleMarker(
+                [-15.556403414932635, -56.057268014442286],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_cbc6144fee65a0781693537c9ad485cf = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_5e5084bf59a84deaaf67ba69b8a3c97f = $(`<div id="html_5e5084bf59a84deaaf67ba69b8a3c97f" style="width: 100.0%; height: 100.0%;"><b>MT</b><br>Revenue: R$ 181,122.98<br>Pelanggan Unik: 855<br>Late Rate: 5.99%<br>Avg Review: 4.14</div>`)[0];
+                popup_cbc6144fee65a0781693537c9ad485cf.setContent(html_5e5084bf59a84deaaf67ba69b8a3c97f);
+            
+        
+
+        circle_marker_857e15b9fa49f4d10df24270788d6aa2.bindPopup(popup_cbc6144fee65a0781693537c9ad485cf)
+        ;
+
+        
+    
+    
+            var circle_marker_c42cabf25712e9238158e1b2f60d79fb = L.circleMarker(
+                [-2.5615055964934945, -44.29132581204079],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_8ce9a17c1a6eb2bfceaf790a386b3e7b = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_7974d4ab1a68afdc410492e3f8838c8e = $(`<div id="html_7974d4ab1a68afdc410492e3f8838c8e" style="width: 100.0%; height: 100.0%;"><b>MA</b><br>Revenue: R$ 146,804.70<br>Pelanggan Unik: 696<br>Late Rate: 17.53%<br>Avg Review: 3.83</div>`)[0];
+                popup_8ce9a17c1a6eb2bfceaf790a386b3e7b.setContent(html_7974d4ab1a68afdc410492e3f8838c8e);
+            
+        
+
+        circle_marker_c42cabf25712e9238158e1b2f60d79fb.bindPopup(popup_8ce9a17c1a6eb2bfceaf790a386b3e7b)
+        ;
+
+        
+    
+    
+            var circle_marker_873fd0deb8fb43a2246a2499f4f63800 = L.circleMarker(
+                [-7.122804211028624, -34.89624062323272],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_88e4dc0b1056d6cc7695acc37342f3d9 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b3af90159545d8160dd839c0edaa8f31 = $(`<div id="html_b3af90159545d8160dd839c0edaa8f31" style="width: 100.0%; height: 100.0%;"><b>PB</b><br>Revenue: R$ 137,763.81<br>Pelanggan Unik: 503<br>Late Rate: 10.47%<br>Avg Review: 4.07</div>`)[0];
+                popup_88e4dc0b1056d6cc7695acc37342f3d9.setContent(html_b3af90159545d8160dd839c0edaa8f31);
+            
+        
+
+        circle_marker_873fd0deb8fb43a2246a2499f4f63800.bindPopup(popup_88e4dc0b1056d6cc7695acc37342f3d9)
+        ;
+
+        
+    
+    
+            var circle_marker_e362e26106dec17ccc19f9e8d8ffa712 = L.circleMarker(
+                [-20.482668357464476, -54.60852616763806],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_597fa645c795af0dba224fd5d5c5207a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e48a7d536914007338fefee207b3b822 = $(`<div id="html_e48a7d536914007338fefee207b3b822" style="width: 100.0%; height: 100.0%;"><b>MS</b><br>Revenue: R$ 134,367.55<br>Pelanggan Unik: 681<br>Late Rate: 9.70%<br>Avg Review: 4.16</div>`)[0];
+                popup_597fa645c795af0dba224fd5d5c5207a.setContent(html_e48a7d536914007338fefee207b3b822);
+            
+        
+
+        circle_marker_e362e26106dec17ccc19f9e8d8ffa712.bindPopup(popup_597fa645c795af0dba224fd5d5c5207a)
+        ;
+
+        
+    
+    
+            var circle_marker_b449bfe7fa44aa6d6766034e77a91d54 = L.circleMarker(
+                [-5.091084598864381, -42.76596858898085],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_2266ed89ad0864f49239d3e9e7109ae3 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_27ee9d72106f109852ad74a7ad6b6dad = $(`<div id="html_27ee9d72106f109852ad74a7ad6b6dad" style="width: 100.0%; height: 100.0%;"><b>PI</b><br>Revenue: R$ 104,932.10<br>Pelanggan Unik: 463<br>Late Rate: 13.89%<br>Avg Review: 3.99</div>`)[0];
+                popup_2266ed89ad0864f49239d3e9e7109ae3.setContent(html_27ee9d72106f109852ad74a7ad6b6dad);
+            
+        
+
+        circle_marker_b449bfe7fa44aa6d6766034e77a91d54.bindPopup(popup_2266ed89ad0864f49239d3e9e7109ae3)
+        ;
+
+        
+    
+    
+            var circle_marker_d538a57157a9a6a4d2d0b9b0714c6dd7 = L.circleMarker(
+                [-5.838006743604369, -35.24897016078896],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_b8752f779b793b7cc7c4f6b4853e0e3e = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_87e5c57b2a5ad902387f8fb05b358df3 = $(`<div id="html_87e5c57b2a5ad902387f8fb05b358df3" style="width: 100.0%; height: 100.0%;"><b>RN</b><br>Revenue: R$ 99,833.44<br>Pelanggan Unik: 460<br>Late Rate: 9.36%<br>Avg Review: 4.14</div>`)[0];
+                popup_b8752f779b793b7cc7c4f6b4853e0e3e.setContent(html_87e5c57b2a5ad902387f8fb05b358df3);
+            
+        
+
+        circle_marker_d538a57157a9a6a4d2d0b9b0714c6dd7.bindPopup(popup_b8752f779b793b7cc7c4f6b4853e0e3e)
+        ;
+
+        
+    
+    
+            var circle_marker_31bbb9d76417968dd74e343a4ae58705 = L.circleMarker(
+                [-9.634651443169188, -35.754613938072985],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_26b00964c84de1a00b9fc638daf4c4c9 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_bbf83f8ec8c75cab03b0e718bf86bc1e = $(`<div id="html_bbf83f8ec8c75cab03b0e718bf86bc1e" style="width: 100.0%; height: 100.0%;"><b>AL</b><br>Revenue: R$ 94,095.89<br>Pelanggan Unik: 386<br>Late Rate: 21.46%<br>Avg Review: 3.85</div>`)[0];
+                popup_26b00964c84de1a00b9fc638daf4c4c9.setContent(html_bbf83f8ec8c75cab03b0e718bf86bc1e);
+            
+        
+
+        circle_marker_31bbb9d76417968dd74e343a4ae58705.bindPopup(popup_26b00964c84de1a00b9fc638daf4c4c9)
+        ;
+
+        
+    
+    
+            var circle_marker_3e363559d67014df22985e4b1e87158e = L.circleMarker(
+                [-10.930446590245587, -37.06885729698763],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_23f0214422a98df4970bbd70cb3ca87c = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_58424cc92167a7729b229d81da0c7275 = $(`<div id="html_58424cc92167a7729b229d81da0c7275" style="width: 100.0%; height: 100.0%;"><b>SE</b><br>Revenue: R$ 69,943.21<br>Pelanggan Unik: 326<br>Late Rate: 15.36%<br>Avg Review: 3.90</div>`)[0];
+                popup_23f0214422a98df4970bbd70cb3ca87c.setContent(html_58424cc92167a7729b229d81da0c7275);
+            
+        
+
+        circle_marker_3e363559d67014df22985e4b1e87158e.bindPopup(popup_23f0214422a98df4970bbd70cb3ca87c)
+        ;
+
+        
+    
+    
+            var circle_marker_0901346a28d23c2f8e50b1a975ca5e0c = L.circleMarker(
+                [-10.19945428134863, -48.32736837278152],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_5b11e58f65f30f5c646195508acb0854 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a4ca4d0e4bbe5316feab7cb63be0ba5b = $(`<div id="html_a4ca4d0e4bbe5316feab7cb63be0ba5b" style="width: 100.0%; height: 100.0%;"><b>TO</b><br>Revenue: R$ 60,007.37<br>Pelanggan Unik: 267<br>Late Rate: 9.85%<br>Avg Review: 4.15</div>`)[0];
+                popup_5b11e58f65f30f5c646195508acb0854.setContent(html_a4ca4d0e4bbe5316feab7cb63be0ba5b);
+            
+        
+
+        circle_marker_0901346a28d23c2f8e50b1a975ca5e0c.bindPopup(popup_5b11e58f65f30f5c646195508acb0854)
+        ;
+
+        
+    
+    
+            var circle_marker_9b42fdb08bcd411f610984a169ffbaba = L.circleMarker(
+                [-9.905995805903018, -63.70127547911522],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_b9a3f1da07c6f5f06fba60eefcf155de = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c9dcc5c6eb15691f8f368241cdc51a3a = $(`<div id="html_c9dcc5c6eb15691f8f368241cdc51a3a" style="width: 100.0%; height: 100.0%;"><b>RO</b><br>Revenue: R$ 56,966.00<br>Pelanggan Unik: 231<br>Late Rate: 2.88%<br>Avg Review: 4.17</div>`)[0];
+                popup_b9a3f1da07c6f5f06fba60eefcf155de.setContent(html_c9dcc5c6eb15691f8f368241cdc51a3a);
+            
+        
+
+        circle_marker_9b42fdb08bcd411f610984a169ffbaba.bindPopup(popup_b9a3f1da07c6f5f06fba60eefcf155de)
+        ;
+
+        
+    
+    
+            var circle_marker_01c8e0cb21c64a17ba0935a2d9fca11a = L.circleMarker(
+                [-3.092536723426041, -60.011624654871326],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_f590276edb33de9c5a23b045c477358b = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_fb358b3574f607f913c227316042e9cb = $(`<div id="html_fb358b3574f607f913c227316042e9cb" style="width: 100.0%; height: 100.0%;"><b>AM</b><br>Revenue: R$ 27,585.47<br>Pelanggan Unik: 140<br>Late Rate: 2.76%<br>Avg Review: 4.24</div>`)[0];
+                popup_f590276edb33de9c5a23b045c477358b.setContent(html_fb358b3574f607f913c227316042e9cb);
+            
+        
+
+        circle_marker_01c8e0cb21c64a17ba0935a2d9fca11a.bindPopup(popup_f590276edb33de9c5a23b045c477358b)
+        ;
+
+        
+    
+    
+            var circle_marker_cffec58d67608d035c9445a9f6aa56e0 = L.circleMarker(
+                [-9.966531906178584, -67.82946869045988],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_f187ce4716630edcf6213dc98a2f8821 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_fb566cff8ff8d3bc63c93cb7b737237a = $(`<div id="html_fb566cff8ff8d3bc63c93cb7b737237a" style="width: 100.0%; height: 100.0%;"><b>AC</b><br>Revenue: R$ 19,575.33<br>Pelanggan Unik: 76<br>Late Rate: 3.75%<br>Avg Review: 4.09</div>`)[0];
+                popup_f187ce4716630edcf6213dc98a2f8821.setContent(html_fb566cff8ff8d3bc63c93cb7b737237a);
+            
+        
+
+        circle_marker_cffec58d67608d035c9445a9f6aa56e0.bindPopup(popup_f187ce4716630edcf6213dc98a2f8821)
+        ;
+
+        
+    
+    
+            var circle_marker_0e5a009b9698c9856a8f350b93b365bc = L.circleMarker(
+                [0.0322301480043576, -51.068562005667836],
+                {"bubblingMouseEvents": true, "color": "#0F766E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0F766E", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_fd0c0ad6bf4b775b9cc0ac55a56b1257 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c7b8757f57407d05de7a03389b217adf = $(`<div id="html_c7b8757f57407d05de7a03389b217adf" style="width: 100.0%; height: 100.0%;"><b>AP</b><br>Revenue: R$ 16,141.81<br>Pelanggan Unik: 66<br>Late Rate: 2.99%<br>Avg Review: 4.24</div>`)[0];
+                popup_fd0c0ad6bf4b775b9cc0ac55a56b1257.setContent(html_c7b8757f57407d05de7a03389b217adf);
+            
+        
+
+        circle_marker_0e5a009b9698c9856a8f350b93b365bc.bindPopup(popup_fd0c0ad6bf4b775b9cc0ac55a56b1257)
+        ;
+
+        
+    
+    
+            var circle_marker_83efad867242021d62c3d7f72ab55284 = L.circleMarker(
+                [2.821374037729382, -60.67921699297883],
+                {"bubblingMouseEvents": true, "color": "#DC2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DC2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_8a05d652325455673c2958b15c8d929f);
+        
+    
+        var popup_c3d3b4df712484ca4ef27e5ffbfde7bb = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_4fb71fbfae919b710ffcc49c5e2788ba = $(`<div id="html_4fb71fbfae919b710ffcc49c5e2788ba" style="width: 100.0%; height: 100.0%;"><b>RR</b><br>Revenue: R$ 8,970.50<br>Pelanggan Unik: 39<br>Late Rate: 12.50%<br>Avg Review: 3.90</div>`)[0];
+                popup_c3d3b4df712484ca4ef27e5ffbfde7bb.setContent(html_4fb71fbfae919b710ffcc49c5e2788ba);
+            
+        
+
+        circle_marker_83efad867242021d62c3d7f72ab55284.bindPopup(popup_c3d3b4df712484ca4ef27e5ffbfde7bb)
+        ;
+
+        
+    
+    
+            marker_cluster_8a05d652325455673c2958b15c8d929f.addTo(map_d18c1097baa64fdda2d137eec060cf20);
+        
+</script>
+</html>
