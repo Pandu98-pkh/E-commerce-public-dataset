@@ -182,12 +182,13 @@ with tab2:
     else:
         bins = [-np.inf, -8, 0, 3, 7, np.inf]
         labels = [
-            "Sangat Awal (>7 hr)",
-            "Tepat Waktu (0-7 hr awal)",
-            "Terlambat 1-3 hr",
-            "Terlambat 4-7 hr",
-            "Terlambat >7 hr",
+            "Sangat Awal (>7 hari)",
+            "Tepat Waktu (0-7 hari awal)",
+            "Terlambat 1-3 hari",
+            "Terlambat 4-7 hari",
+            "Terlambat >7 hari",
         ]
+
         review_deliv["delay_bin"] = pd.cut(review_deliv["delivery_delay_days"], bins=bins, labels=labels)
         delay_grp = (
             review_deliv.groupby("delay_bin", observed=False)
@@ -285,10 +286,10 @@ with tab3:
         colors = ["#0F766E" if i == len(state_grp) - 1 else "#94A3B8" for i in range(len(state_grp))]
         bars = ax.barh(state_grp["customer_state"], state_grp["total_revenue"] / 1_000, color=colors)
         ax.set_xlabel("Total Revenue (Ribu BRL)")
-        ax.set_xlim(0, max(1, (state_grp["total_revenue"].max() / 1_000) * 1.28))
+        ax.set_xlim(0, max(1, (state_grp["total_revenue"].max() / 1_000) * 1.38))
         for bar, cust in zip(bars, state_grp["unique_customers"]):
             w = bar.get_width()
-            ax.text(w + ax.get_xlim()[1] * 0.015, bar.get_y() + bar.get_height() / 2, f"R$ {w:,.0f}K ({cust:,} plg)", va="center", fontsize=8)
+            ax.text(w + ax.get_xlim()[1] * 0.015, bar.get_y() + bar.get_height() / 2, f"R$ {w:,.0f}K ({cust:,} pelanggan)", va="center", fontsize=8)
         sns.despine(ax=ax)
         plt.tight_layout()
         st.pyplot(fig, width="stretch")
